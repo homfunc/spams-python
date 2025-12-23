@@ -38,7 +38,21 @@ pip install spams
 Make sure you have install libblas & liblapack (see above)
 ```bash
 git clone https://github.com/getspams/spams-python
-cd spams-python
+# spams-python
+
+## OpenBLAS / OpenMP warning
+If you see messages like:
+
+> OpenBLAS Warning : Detect OpenMP Loop and this application may hang. Please rebuild the library with USE_OPENMP=1 option
+
+This comes from **OpenBLAS**, typically when:
+- SPAMS was built with OpenMP enabled (for parallelism), and
+- the linked OpenBLAS was built **without** OpenMP support.
+
+Usually it is just a warning, but if you want to silence/avoid it you can:
+- Set `OPENBLAS_NUM_THREADS=1` (and/or `OMP_NUM_THREADS=1`) at runtime.
+- Install an OpenBLAS build compiled with OpenMP (`USE_OPENMP=1`) or use MKL.
+- Rebuild SPAMS without OpenMP by setting `SPAMS_DISABLE_OPENMP=1` (or `SPAMS_USE_OPENMP=0`) when installing.
 pip install -e .
 ```
 

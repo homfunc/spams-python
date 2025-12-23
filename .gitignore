@@ -20,6 +20,10 @@ __pycache__/
 
 # environment
 .pyenv
+.venv*/
+
+# Local wheel artifacts
+*.whl
 
 # Distribution / packaging
 .Python
