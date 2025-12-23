@@ -1,5 +1,7 @@
 [build-system]
-requires = ["oldest-supported-numpy",
-            "setuptools<60.0",
-            "distro",
-            "wheel"]
+requires = [
+    "setuptools>=64",
+    "wheel",
+    "numpy>=2.0.0",
+]
+build-backend = "setuptools.build_meta"
